@@ -1,0 +1,343 @@
+{
+  "info": {
+    "name": "REST API Pertemuan 10",
+    "_postman_id": "7a2d80a0-10aa-4a90-9d21-pert10api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/REST_API_Pertemuan10"
+    },
+    {
+      "key": "api_key",
+      "value": "abc123"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "buku_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Login untuk mendapatkan token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/login.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login.php"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "02 - GET semua buku (API Key benar)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buku.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 - GET buku berdasarkan ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buku.php?id={{buku_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php?id={{buku_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "04 - GET ID tidak ditemukan",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buku.php?id=99999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php?id=99999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "05 - GET tanpa API Key",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/buku.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "06 - POST tambah buku berhasil",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buku.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Belajar REST API\",\n  \"penulis\": \"Andika\",\n  \"tahun\": \"2024\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "07 - POST tanpa judul (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buku.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"penulis\": \"Andika\",\n  \"tahun\": \"2024\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "08 - POST tahun tidak valid (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buku.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Contoh\",\n  \"penulis\": \"Andika\",\n  \"tahun\": \"24\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "09 - PUT ubah buku",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buku.php?id={{buku_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php?id={{buku_id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Judul Diperbarui\",\n  \"penulis\": \"Andika\",\n  \"tahun\": \"2025\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10 - DELETE buku",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/buku.php?id={{buku_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php?id={{buku_id}}"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11 - PATCH method tidak didukung (405)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buku.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buku.php"
+          ]
+        }
+      }
+    }
+  ]
+}
